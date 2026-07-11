@@ -1,0 +1,461 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - LMC Marketplace</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .tracking-container {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+        .tracking-search {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+        .tracking-search h2 {
+            margin-bottom: 8px;
+        }
+        .tracking-search p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .search-row {
+            display: flex;
+            gap: 10px;
+        }
+        .search-row input {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-row input:focus { border-color: var(--primary); }
+        .search-row button {
+            padding: 14px 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .tracking-result {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 25px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 25px;
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-dot {
+            position: absolute;
+            left: -32px;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .timeline-item.completed .timeline-dot {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        .timeline-item.active .timeline-dot {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(255,107,53,0); }
+        }
+        .timeline-content h4 {
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .timeline-content .time {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .tracking-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .tracking-item {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background: var(--bg);
+            border-radius: 8px;
+            align-items: center;
+        }
+        .tracking-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .status-pill {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        @media (max-width: 576px) {
+            .search-row { flex-direction: column; }
+            .timeline { padding-left: 30px; }
+            .timeline-dot { left: -26px; width: 26px; height: 26px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-truck"></i> Free Delivery on Orders Above ₦50,000</span>
+                <span><i class="fas fa-phone"></i> +234 913 155 3100</span>
+                <span><i class="fab fa-whatsapp"></i> OPay: 9131553100</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="../index.html"><span class="logo-lmc">LMC</span><span class="logo-market">Market</span></a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <a href="account.html" class="header-action"><i class="fas fa-user"></i><span class="action-text">Account</span></a>
+                    <a href="track.html" class="header-action active"><i class="fas fa-map-marker-alt"></i><span class="action-text">Track</span></a>
+                    <a href="cart.html" class="header-action cart-action"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span><span class="action-text">Cart</span></a>
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" id="mainNav">
+            <div class="container">
+                <ul class="nav-list">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="marketplace.html"><i class="fas fa-store"></i> Marketplace</a></li>
+                    <li><a href="categories.html"><i class="fas fa-th-large"></i> Categories</a></li>
+                    <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                    <li><a href="track.html" class="active"><i class="fas fa-shipping-fast"></i> Track Order</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="../lmc-admin/index.html" target="_blank" class="admin-link"><i class="fas fa-shield-alt"></i> Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="tracking-container" id="trackingContainer">
+                <div class="tracking-search">
+                    <h2><i class="fas fa-shipping-fast"></i> Track Your Order</h2>
+                    <p>Enter your Order ID to see real-time tracking status</p>
+                    <div class="search-row">
+                        <input type="text" id="orderIdInput" placeholder="e.g. LMC12345678">
+                        <button onclick="trackOrder()"><i class="fas fa-search"></i> Track</button>
+                    </div>
+                    <p style="margin-top:15px;font-size:0.85rem;color:var(--text-muted);">
+                        <i class="fas fa-info-circle"></i> Tip: Recent orders appear automatically after login
+                    </p>
+                </div>
+                <div id="trackingResult"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 LMC Marketplace.</p></div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2349131553100" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+    <div class="lmc-bot-container">
+        <button class="bot-toggle" id="botToggle"><i class="fas fa-robot"></i><span class="bot-pulse"></span></button>
+        <div class="bot-window" id="botWindow">
+            <div class="bot-header">
+                <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                <div class="bot-info"><h4>LMC Bot</h4><span class="bot-status"><span class="online-dot"></span> Online</span></div>
+                <button class="bot-close" id="botClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="bot-messages" id="botMessages">
+                <div class="bot-message bot-message-bot"><p>📦 Want to track an order?</p></div>
+            </div>
+            <div class="bot-input">
+                <input type="text" id="botInput" placeholder="Type..." onkeypress="if(event.key==='Enter') sendBotMessage()">
+                <button onclick="sendBotMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script>
+        const STATUS_ORDER = ['pending', 'processing', 'shipped', 'delivered'];
+        const STATUS_LABELS = {
+            pending: 'Order Pending',
+            processing: 'Processing',
+            shipped: 'Shipped',
+            delivered: 'Delivered'
+        };
+        const STATUS_ICONS = {
+            pending: 'clock',
+            processing: 'cog',
+            shipped: 'truck',
+            delivered: 'check-circle'
+        };
+        const STATUS_MESSAGES = {
+            pending: 'Your order has been placed and is awaiting confirmation',
+            processing: 'We are preparing your order for shipment',
+            shipped: 'Your order is on the way to you',
+            delivered: 'Your order has been delivered successfully!'
+        };
+
+        function trackOrder() {
+            const id = document.getElementById('orderIdInput').value.trim();
+            if (!id) {
+                showToast('Please enter an order ID', 'error');
+                return;
+            }
+            renderTracking(id);
+        }
+
+        function renderTracking(orderId) {
+            const orders = JSON.parse(localStorage.getItem('lmc-orders') || '[]');
+            const order = orders.find(o => o.orderId === orderId);
+            const result = document.getElementById('trackingResult');
+
+            if (!order) {
+                result.innerHTML = `
+                    <div class="tracking-result" style="text-align:center;">
+                        <i class="fas fa-exclamation-circle" style="font-size:3rem;color:var(--danger);margin-bottom:15px;"></i>
+                        <h3>Order not found</h3>
+                        <p style="color:var(--text-muted);">We couldn't find an order with ID: <strong>${orderId}</strong></p>
+                        <p style="margin-top:15px;color:var(--text-muted);">Please check your order ID or contact support on WhatsApp: +234 913 155 3100</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const currentStatusIdx = STATUS_ORDER.indexOf(order.status);
+            const history = order.trackingHistory || [{ status: order.status, date: order.date, message: STATUS_MESSAGES[order.status] }];
+
+            // Build full timeline
+            const timeline = STATUS_ORDER.map((status, idx) => {
+                const hist = history.find(h => h.status === status);
+                const isCompleted = idx < currentStatusIdx || (idx === currentStatusIdx && order.status === 'delivered');
+                const isActive = idx === currentStatusIdx && order.status !== 'delivered';
+                return { status, idx, hist, isCompleted, isActive };
+            });
+
+            result.innerHTML = `
+                <div class="tracking-result">
+                    <div class="order-header">
+                        <div>
+                            <h2>Order ${order.orderId}</h2>
+                            <p style="color:var(--text-muted);margin-top:5px;">Placed on ${new Date(order.date).toLocaleString()}</p>
+                        </div>
+                        <div style="text-align:right;">
+                            <span class="status-pill status-${order.status}" style="background: ${getStatusColor(order.status)}; color: white;">${STATUS_LABELS[order.status]}</span>
+                            <p style="margin-top:8px;font-weight:700;color:var(--primary);font-size:1.2rem;">${formatPrice(order.total)}</p>
+                        </div>
+                    </div>
+
+                    <div style="background:var(--bg);padding:15px;border-radius:8px;margin-bottom:20px;">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                            <div>
+                                <strong>Delivery Address</strong><br>
+                                <span style="color:var(--text-muted);font-size:0.9rem;">
+                                    ${order.delivery?.fullName || 'N/A'}<br>
+                                    ${order.delivery?.address || ''}<br>
+                                    ${order.delivery?.city || ''}, ${order.delivery?.state || ''}
+                                </span>
+                            </div>
+                            <div>
+                                <strong>Contact</strong><br>
+                                <span style="color:var(--text-muted);font-size:0.9rem;">
+                                    ${order.delivery?.phone || 'N/A'}<br>
+                                    ${order.delivery?.email || ''}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom:15px;">Tracking Timeline</h3>
+                    <div class="timeline">
+                        ${timeline.map(t => `
+                            <div class="timeline-item ${t.isCompleted ? 'completed' : ''} ${t.isActive ? 'active' : ''}">
+                                <div class="timeline-dot"><i class="fas fa-${STATUS_ICONS[t.status]}"></i></div>
+                                <div class="timeline-content">
+                                    <h4>${STATUS_LABELS[t.status]}</h4>
+                                    <div class="time">${t.hist ? new Date(t.hist.date).toLocaleString() : 'Pending'}</div>
+                                    <p>${t.hist ? t.hist.message : STATUS_MESSAGES[t.status]}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <h3 style="margin-top:25px;margin-bottom:15px;">Items in this Order</h3>
+                    <div class="tracking-items">
+                        ${(order.items || []).map(item => `
+                            <div class="tracking-item">
+                                <img src="${item.image}" alt="${item.name}">
+                                <div style="flex:1;">
+                                    <div style="font-size:0.85rem;font-weight:600;">${item.name}</div>
+                                    <div style="font-size:0.8rem;color:var(--text-muted);">Qty: ${item.qty} • ${formatPrice(item.price * item.qty)}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div style="margin-top:25px;display:flex;gap:10px;flex-wrap:wrap;">
+                        <a href="https://wa.me/2349131553100?text=Hi, I need help with order ${order.orderId}" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:#25D366;color:white;border-radius:8px;font-weight:600;">
+                            <i class="fab fa-whatsapp"></i> Get Help
+                        </a>
+                        <a href="tel:+2349131553100" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:var(--primary);color:white;border-radius:8px;font-weight:600;">
+                            <i class="fas fa-phone"></i> Call Support
+                        </a>
+                        <button onclick="simulateProgress('${order.orderId}')" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;font-weight:600;">
+                            <i class="fas fa-forward"></i> Simulate Next Stage
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Auto-refresh every 5s to show updates
+            if (!window._trackInterval) {
+                window._trackInterval = setInterval(() => {
+                    const updated = JSON.parse(localStorage.getItem('lmc-orders') || '[]').find(o => o.orderId === orderId);
+                    if (updated && updated.status !== order.status) {
+                        renderTracking(orderId);
+                        showToast(`📦 Order update: ${STATUS_LABELS[updated.status]}`, 'success', 4000);
+                    }
+                }, 5000);
+            }
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                pending: '#f59e0b',
+                processing: '#3b82f6',
+                shipped: '#8b5cf6',
+                delivered: '#10b981'
+            };
+            return colors[status] || 'var(--primary)';
+        }
+
+        function simulateProgress(orderId) {
+            const orders = JSON.parse(localStorage.getItem('lmc-orders') || '[]');
+            const order = orders.find(o => o.orderId === orderId);
+            if (!order) return;
+            const currentIdx = STATUS_ORDER.indexOf(order.status);
+            if (currentIdx >= STATUS_ORDER.length - 1) {
+                showToast('Order is already delivered!', 'info');
+                return;
+            }
+            const nextStatus = STATUS_ORDER[currentIdx + 1];
+            order.status = nextStatus;
+            order.trackingHistory = order.trackingHistory || [];
+            order.trackingHistory.push({
+                status: nextStatus,
+                date: new Date().toISOString(),
+                message: STATUS_MESSAGES[nextStatus]
+            });
+            localStorage.setItem('lmc-orders', JSON.stringify(orders));
+            showToast(`✅ Order updated to: ${STATUS_LABELS[nextStatus]}`, 'success');
+            renderTracking(orderId);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initMobileMenu();
+            updateCartCount();
+            const themeBtn = document.getElementById('themeToggle');
+            if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+            const params = new URLSearchParams(window.location.search);
+            const orderId = params.get('id');
+            if (orderId) {
+                document.getElementById('orderIdInput').value = orderId;
+                trackOrder();
+            } else {
+                // Show recent orders
+                const orders = JSON.parse(localStorage.getItem('lmc-orders') || '[]');
+                if (orders.length > 0) {
+                    const recent = orders[orders.length - 1];
+                    document.getElementById('orderIdInput').value = recent.orderId;
+                    trackOrder();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

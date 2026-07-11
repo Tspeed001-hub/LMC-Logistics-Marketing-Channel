@@ -1,0 +1,678 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - LMC Marketplace</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+            padding: 30px 0;
+        }
+        .cart-items {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .cart-item:last-child { border: none; }
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart-item-info h4 {
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+        .cart-item-info .brand {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+        .cart-item-info .price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        .cart-item-actions .remove-btn {
+            color: var(--danger);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .cart-item-actions .remove-btn:hover {
+            text-decoration: underline;
+        }
+        .cart-summary {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        .cart-summary h3 {
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.95rem;
+        }
+        .summary-row.total {
+            border-top: 2px solid var(--border);
+            margin-top: 12px;
+            padding-top: 15px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+        .checkout-btn:hover {
+            background: var(--primary-dark);
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .empty-cart i {
+            font-size: 5rem;
+            color: var(--text-muted);
+            opacity: 0.3;
+            margin-bottom: 20px;
+        }
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* Checkout Steps */
+        .checkout-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .checkout-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background: var(--border);
+            z-index: 0;
+        }
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border: 2px solid var(--border);
+        }
+        .step.active .step-circle {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .step.completed .step-circle {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        .step-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .step.active .step-label { color: var(--primary); font-weight: 700; }
+
+        .checkout-section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-row.full { grid-template-columns: 1fr; }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .payment-option {
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(255,107,53,0.05);
+        }
+        .payment-option i {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        .order-confirmation {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .order-confirmation i.success-icon {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+        .order-confirmation h2 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+        .order-confirmation .order-id {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container { grid-template-columns: 1fr; }
+            .cart-item { grid-template-columns: 80px 1fr; }
+            .cart-item img { width: 80px; height: 80px; }
+            .cart-item-actions { grid-column: span 2; flex-direction: row; justify-content: space-between; align-items: center; }
+            .payment-options { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-truck"></i> Free Delivery on Orders Above ₦50,000</span>
+                <span><i class="fas fa-phone"></i> +234 913 155 3100</span>
+                <span><i class="fab fa-whatsapp"></i> OPay: 9131553100</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="../index.html"><span class="logo-lmc">LMC</span><span class="logo-market">Market</span></a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <a href="account.html" class="header-action"><i class="fas fa-user"></i><span class="action-text">Account</span></a>
+                    <a href="track.html" class="header-action"><i class="fas fa-map-marker-alt"></i><span class="action-text">Track</span></a>
+                    <a href="cart.html" class="header-action cart-action active"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span><span class="action-text">Cart</span></a>
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" id="mainNav">
+            <div class="container">
+                <ul class="nav-list">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="marketplace.html"><i class="fas fa-store"></i> Marketplace</a></li>
+                    <li><a href="categories.html"><i class="fas fa-th-large"></i> Categories</a></li>
+                    <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                    <li><a href="track.html"><i class="fas fa-shipping-fast"></i> Track Order</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="../lmc-admin/index.html" target="_blank" class="admin-link"><i class="fas fa-shield-alt"></i> Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div id="cartView"></div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 LMC Marketplace. OPay: 9131553100</p></div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2349131553100" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+    <div class="lmc-bot-container">
+        <button class="bot-toggle" id="botToggle"><i class="fas fa-robot"></i><span class="bot-pulse"></span></button>
+        <div class="bot-window" id="botWindow">
+            <div class="bot-header">
+                <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                <div class="bot-info"><h4>LMC Bot</h4><span class="bot-status"><span class="online-dot"></span> Online</span></div>
+                <button class="bot-close" id="botClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="bot-messages" id="botMessages">
+                <div class="bot-message bot-message-bot"><p>Hi! Need help with checkout?</p></div>
+            </div>
+            <div class="bot-quick-actions">
+                <button onclick="botQuickAction('How do I pay?')">💳 Payment</button>
+            </div>
+            <div class="bot-input">
+                <input type="text" id="botInput" placeholder="Type..." onkeypress="if(event.key==='Enter') sendBotMessage()">
+                <button onclick="sendBotMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script>
+        let checkoutStep = 1;
+        let orderData = {};
+
+        function renderCart() {
+            const { items, subtotal, delivery, total } = getCartTotals();
+            const container = document.getElementById('cartView');
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Your cart is empty</h2>
+                        <p>Browse our marketplace and add some great products!</p>
+                        <a href="marketplace.html" class="continue-shopping">Continue Shopping</a>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <h1 style="margin: 20px 0;">Shopping Cart (${items.length} items)</h1>
+                <div class="cart-container">
+                    <div class="cart-items">
+                        ${items.map(item => `
+                            <div class="cart-item">
+                                <img src="${item.product.image}" alt="${item.product.name}">
+                                <div class="cart-item-info">
+                                    <h4>${item.product.name}</h4>
+                                    <div class="brand">${item.product.brand || ''}</div>
+                                    <div class="price">${formatPrice(item.product.price)}</div>
+                                    <div class="qty-controls" style="margin-top:10px;display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+                                        <button onclick="updateCartQty('${item.id}', ${item.qty - 1})" style="width:36px;height:36px;background:var(--bg);">-</button>
+                                        <input type="text" value="${item.qty}" readonly style="width:50px;height:36px;text-align:center;border:none;background:var(--card-bg);color:var(--text);">
+                                        <button onclick="updateCartQty('${item.id}', ${item.qty + 1})" style="width:36px;height:36px;background:var(--bg);">+</button>
+                                    </div>
+                                </div>
+                                <div class="cart-item-actions">
+                                    <span style="font-weight:700;font-size:1.1rem;color:var(--primary);">${formatPrice(item.product.price * item.qty)}</span>
+                                    <a class="remove-btn" onclick="removeFromCart('${item.id}')"><i class="fas fa-trash"></i> Remove</a>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+                        <div class="summary-row"><span>Delivery</span><span>${delivery === 0 ? 'FREE' : formatPrice(delivery)}</span></div>
+                        ${delivery > 0 ? `<div style="font-size:0.8rem;color:var(--success);margin-bottom:10px;">Add ${formatPrice(50000 - subtotal)} for FREE delivery</div>` : ''}
+                        <div class="summary-row total"><span>Total</span><span>${formatPrice(total)}</span></div>
+                        <button class="checkout-btn" onclick="startCheckout()">
+                            <i class="fas fa-lock"></i> Proceed to Checkout
+                        </button>
+                        <div style="margin-top:15px;text-align:center;font-size:0.85rem;color:var(--text-muted);">
+                            <i class="fas fa-credit-card"></i> Secure checkout<br>
+                            <strong>Pay with OPay: 9131553100</strong>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startCheckout() {
+            checkoutStep = 1;
+            renderCheckout();
+        }
+
+        function renderCheckout() {
+            const { items, subtotal, delivery, total } = getCartTotals();
+            if (items.length === 0) { renderCart(); return; }
+
+            const container = document.getElementById('cartView');
+            container.innerHTML = `
+                <h1 style="margin: 20px 0;">Checkout</h1>
+                <div class="checkout-steps">
+                    <div class="step ${checkoutStep >= 1 ? 'active' : ''} ${checkoutStep > 1 ? 'completed' : ''}">
+                        <div class="step-circle">${checkoutStep > 1 ? '<i class="fas fa-check"></i>' : '1'}</div>
+                        <div class="step-label">Review Cart</div>
+                    </div>
+                    <div class="step ${checkoutStep >= 2 ? 'active' : ''} ${checkoutStep > 2 ? 'completed' : ''}">
+                        <div class="step-circle">${checkoutStep > 2 ? '<i class="fas fa-check"></i>' : '2'}</div>
+                        <div class="step-label">Delivery</div>
+                    </div>
+                    <div class="step ${checkoutStep >= 3 ? 'active' : ''} ${checkoutStep > 3 ? 'completed' : ''}">
+                        <div class="step-circle">${checkoutStep > 3 ? '<i class="fas fa-check"></i>' : '3'}</div>
+                        <div class="step-label">Payment</div>
+                    </div>
+                    <div class="step ${checkoutStep >= 4 ? 'active' : ''}">
+                        <div class="step-circle">${checkoutStep === 4 ? '<i class="fas fa-check"></i>' : '4'}</div>
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+                ${checkoutStep === 1 ? renderStep1(items, subtotal, delivery, total) : ''}
+                ${checkoutStep === 2 ? renderStep2() : ''}
+                ${checkoutStep === 3 ? renderStep3(items, subtotal, delivery, total) : ''}
+                ${checkoutStep === 4 ? renderStep4() : ''}
+            `;
+        }
+
+        function renderStep1(items, subtotal, delivery, total) {
+            return `
+                <div class="checkout-section">
+                    <h3 style="margin-bottom:15px;">Review Your Order</h3>
+                    ${items.map(item => `
+                        <div style="display:flex;gap:15px;padding:15px 0;border-bottom:1px solid var(--border);align-items:center;">
+                            <img src="${item.product.image}" style="width:70px;height:70px;object-fit:cover;border-radius:8px;">
+                            <div style="flex:1;">
+                                <div style="font-weight:600;">${item.product.name}</div>
+                                <div style="font-size:0.85rem;color:var(--text-muted);">Qty: ${item.qty}</div>
+                            </div>
+                            <div style="font-weight:700;color:var(--primary);">${formatPrice(item.product.price * item.qty)}</div>
+                        </div>
+                    `).join('')}
+                    <div style="margin-top:20px;">
+                        <div class="summary-row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+                        <div class="summary-row"><span>Delivery</span><span>${delivery === 0 ? 'FREE' : formatPrice(delivery)}</span></div>
+                        <div class="summary-row total"><span>Total</span><span>${formatPrice(total)}</span></div>
+                    </div>
+                    <button class="checkout-btn" onclick="checkoutStep=2;renderCheckout();">Continue to Delivery</button>
+                </div>
+            `;
+        }
+
+        function renderStep2() {
+            return `
+                <div class="checkout-section">
+                    <h3 style="margin-bottom:15px;">Delivery Details</h3>
+                    <div class="form-row full">
+                        <div class="form-group"><label>Full Name</label><input type="text" id="fullName" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Email</label><input type="email" id="email"></div>
+                        <div class="form-group"><label>Phone</label><input type="tel" id="phone" placeholder="08012345678"></div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group"><label>Street Address</label><input type="text" id="address" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>City</label><input type="text" id="city" required></div>
+                        <div class="form-group"><label>State</label>
+                            <select id="state">
+                                <option>Lagos</option><option>Abuja (FCT)</option><option>Kano</option>
+                                <option>Rivers</option><option>Oyo</option><option>Kaduna</option>
+                                <option>Ogun</option><option>Imo</option><option>Plateau</option>
+                                <option>Akwa Ibom</option><option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group"><label>Delivery Notes (Optional)</label><textarea id="notes" rows="3"></textarea></div>
+                    </div>
+                    <div style="display:flex;gap:10px;">
+                        <button class="checkout-btn" style="background:var(--bg);color:var(--text);" onclick="checkoutStep=1;renderCheckout();">Back</button>
+                        <button class="checkout-btn" onclick="saveDelivery()">Continue to Payment</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveDelivery() {
+            orderData.delivery = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                notes: document.getElementById('notes').value
+            };
+            if (!orderData.delivery.fullName || !orderData.delivery.address || !orderData.delivery.city) {
+                showToast('Please fill in required fields', 'error');
+                return;
+            }
+            checkoutStep = 3;
+            renderCheckout();
+        }
+
+        function renderStep3(items, subtotal, delivery, total) {
+            return `
+                <div class="checkout-section">
+                    <h3 style="margin-bottom:15px;">Payment Method</h3>
+                    <div class="payment-options">
+                        <div class="payment-option selected" onclick="selectPayment(this, 'opay')">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div><strong>OPay</strong></div>
+                            <small style="color:var(--text-muted);">9131553100</small>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment(this, 'bank')">
+                            <i class="fas fa-university"></i>
+                            <div><strong>Bank Transfer</strong></div>
+                            <small style="color:var(--text-muted);">All banks</small>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment(this, 'cod')">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div><strong>Cash on Delivery</strong></div>
+                            <small style="color:var(--text-muted);">Lagos only</small>
+                        </div>
+                    </div>
+                    <div id="paymentInfo" style="background:var(--bg);padding:15px;border-radius:8px;margin-bottom:20px;">
+                        <strong>OPay Payment Details:</strong><br>
+                        Account Number: <strong style="color:var(--primary);font-size:1.2rem;">9131553100</strong><br>
+                        Account Name: <strong>Banig Enterprise</strong><br>
+                        Amount: <strong style="color:var(--primary);">${formatPrice(total)}</strong><br>
+                        <small style="color:var(--text-muted);">Send payment receipt on WhatsApp: +234 913 155 3100</small>
+                    </div>
+                    <div style="background:var(--card-bg);padding:15px;border-radius:8px;border:1px solid var(--border);margin-bottom:20px;">
+                        <h4 style="margin-bottom:10px;">Order Summary</h4>
+                        <div class="summary-row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+                        <div class="summary-row"><span>Delivery</span><span>${delivery === 0 ? 'FREE' : formatPrice(delivery)}</span></div>
+                        <div class="summary-row total"><span>Total</span><span>${formatPrice(total)}</span></div>
+                    </div>
+                    <div style="display:flex;gap:10px;">
+                        <button class="checkout-btn" style="background:var(--bg);color:var(--text);" onclick="checkoutStep=2;renderCheckout();">Back</button>
+                        <button class="checkout-btn" onclick="placeOrder()"><i class="fas fa-check-circle"></i> Place Order</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectPayment(el, type) {
+            document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            orderData.payment = type;
+        }
+
+        function placeOrder() {
+            const { items, total } = getCartTotals();
+            orderData.items = items.map(i => ({
+                id: i.id,
+                name: i.product.name,
+                price: i.product.price,
+                qty: i.qty,
+                image: i.product.image
+            }));
+            orderData.total = total;
+            orderData.orderId = 'LMC' + Date.now().toString().slice(-8);
+            orderData.date = new Date().toISOString();
+            orderData.status = 'pending';
+            orderData.payment = orderData.payment || 'opay';
+            orderData.trackingHistory = [
+                { status: 'pending', date: new Date().toISOString(), message: 'Order placed successfully' }
+            ];
+
+            // Save order
+            const orders = JSON.parse(localStorage.getItem('lmc-orders') || '[]');
+            orders.push(orderData);
+            localStorage.setItem('lmc-orders', JSON.stringify(orders));
+
+            // Simulate order processing
+            setTimeout(() => {
+                simulateOrderProgress(orderData.orderId);
+            }, 5000);
+
+            // Clear cart
+            clearCart();
+            checkoutStep = 4;
+            renderCheckout();
+        }
+
+        function simulateOrderProgress(orderId) {
+            const orders = JSON.parse(localStorage.getItem('lmc-orders') || '[]');
+            const order = orders.find(o => o.orderId === orderId);
+            if (!order) return;
+
+            const stages = [
+                { status: 'processing', delay: 5000, message: 'Order is being processed' },
+                { status: 'shipped', delay: 8000, message: 'Order shipped and on the way' },
+                { status: 'delivered', delay: 10000, message: 'Order delivered successfully!' }
+            ];
+
+            stages.forEach(stage => {
+                setTimeout(() => {
+                    const orders = JSON.parse(localStorage.getItem('lmc-orders') || '[]');
+                    const o = orders.find(x => x.orderId === orderId);
+                    if (o) {
+                        o.status = stage.status;
+                        o.trackingHistory.push({ status: stage.status, date: new Date().toISOString(), message: stage.message });
+                        localStorage.setItem('lmc-orders', JSON.stringify(orders));
+                        showToast(`📦 Order ${orderId}: ${stage.message}`, 'success', 5000);
+                    }
+                }, stage.delay);
+            });
+        }
+
+        function renderStep4() {
+            return `
+                <div class="checkout-section">
+                    <div class="order-confirmation">
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <h2>Order Placed Successfully!</h2>
+                        <p style="color:var(--text-muted);margin-bottom:20px;">Thank you for shopping with LMC Marketplace</p>
+                        <div class="order-id">Order ID: <strong>${orderData.orderId}</strong></div>
+                        <p>We've sent order details to your email.</p>
+                        <p style="margin-top:20px;">You'll receive tracking updates via WhatsApp & email.</p>
+                        <div style="display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap;">
+                            <a href="track.html?id=${orderData.orderId}" class="continue-shopping"><i class="fas fa-shipping-fast"></i> Track Order</a>
+                            <a href="marketplace.html" class="continue-shopping" style="background:var(--bg);color:var(--text);border:1px solid var(--border);">Continue Shopping</a>
+                            <a href="https://wa.me/2349131553100?text=Hi, I just placed order ${orderData.orderId}" class="continue-shopping" style="background:#25D366;">Contact via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initMobileMenu();
+            updateCartCount();
+            renderCart();
+            const themeBtn = document.getElementById('themeToggle');
+            if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+        });
+    </script>
+</body>
+</html>

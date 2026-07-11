@@ -1,0 +1,289 @@
+/* LMC Marketplace - Responsive Stylesheet */
+/* Layout: 6 items on desktop, 4 on tablet, 2 on mobile */
+
+@media (max-width: 1200px) {
+    .container { padding: 0 12px; }
+    .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+    }
+    .categories-bar {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 992px) {
+    .header-inner { gap: 12px; }
+    .search-bar { max-width: 400px; }
+    .hero-slideshow { height: 350px; }
+    .slide-content h2 { font-size: 2.2rem; }
+    .slide-content p { font-size: 1rem; }
+    .ads-grid { grid-template-columns: repeat(2, 1fr); }
+    .section-header h2 { font-size: 1.4rem; }
+}
+
+@media (max-width: 768px) {
+    /* Tablet view - 4 items per row */
+    .top-bar-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    .top-bar-content span { font-size: 0.75rem; }
+    
+    .header-inner {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 0;
+    }
+    
+    .logo a { font-size: 1.5rem; }
+    
+    .search-bar {
+        order: 3;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .header-actions { gap: 4px; }
+    
+    .header-action {
+        padding: 6px 8px;
+    }
+    
+    .action-text {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    .theme-toggle {
+        display: flex;
+    }
+    
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--card-bg);
+        box-shadow: var(--shadow-lg);
+        z-index: 999;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+    
+    .main-nav.open {
+        display: block;
+    }
+    
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+        gap: 2px;
+    }
+    
+    .nav-list li a {
+        padding: 12px 15px;
+        border-radius: 8px;
+        justify-content: flex-start;
+    }
+    
+    .admin-link {
+        margin-left: 0;
+    }
+    
+    /* Hero */
+    .hero-slideshow { height: 280px; }
+    .slide-content h2 { font-size: 1.8rem; }
+    .slide-content p { font-size: 0.95rem; margin-bottom: 15px; }
+    .slide-btn { padding: 10px 22px; font-size: 0.9rem; }
+    .slide-arrow { width: 40px; height: 40px; }
+    .slide-arrow.prev { left: 10px; }
+    .slide-arrow.next { right: 10px; }
+    
+    /* Ads */
+    .ads-grid { 
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .ad-card { height: 160px; }
+    .ad-content h3 { font-size: 1rem; }
+    .ad-content p { font-size: 0.75rem; }
+    .ad-image { flex: 0 0 40%; }
+    
+    /* Categories */
+    .categories-bar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+    .cat-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+    .category-item span { font-size: 0.75rem; }
+    
+    /* Products - 4 items on tablet */
+    .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+    
+    .product-info { padding: 10px; }
+    .product-name { font-size: 0.85rem; min-height: 2.4em; }
+    .product-price .current { font-size: 0.95rem; }
+    .product-add-cart { font-size: 0.75rem; padding: 6px; }
+    
+    /* Services */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    .service-card { padding: 15px; }
+    .service-icon { width: 55px; height: 55px; font-size: 1.4rem; }
+    .service-card h3 { font-size: 0.95rem; }
+    .service-card p { font-size: 0.75rem; }
+    
+    /* Trust */
+    .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .trust-item i { font-size: 1.8rem; }
+    .trust-item h4 { font-size: 0.9rem; }
+    
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    /* Bot */
+    .bot-window {
+        width: calc(100vw - 30px);
+        right: -10px;
+        height: 480px;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Mobile view - 2 items per row */
+    .top-bar-content span:nth-child(3) {
+        display: none;
+    }
+    
+    .container { padding: 0 10px; }
+    
+    .hero-slideshow { height: 240px; }
+    .slide-content h2 { font-size: 1.4rem; }
+    .slide-content p { font-size: 0.85rem; margin-bottom: 12px; }
+    .slide-btn { padding: 8px 18px; font-size: 0.8rem; }
+    
+    .ads-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .ad-card { height: 130px; }
+    .ad-card.ad-awoof,
+    .ad-card.ad-pocket,
+    .ad-card.ad-kitchen {
+        height: 130px;
+    }
+    .ad-content { padding: 12px; }
+    .ad-content h3 { font-size: 0.95rem; }
+    .ad-content p { font-size: 0.7rem; margin-bottom: 8px; }
+    
+    .section-header h2 { font-size: 1.2rem; }
+    .see-all { font-size: 0.8rem; }
+    
+    .categories-bar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+    .cat-icon { width: 42px; height: 42px; font-size: 1rem; }
+    .category-item { padding: 12px 6px; }
+    .category-item span { font-size: 0.7rem; }
+    
+    /* Products - 2 items on mobile */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .product-info { padding: 8px; }
+    .product-name { 
+        font-size: 0.8rem; 
+        min-height: 2.2em;
+        -webkit-line-clamp: 2;
+    }
+    .product-price .current { font-size: 0.9rem; }
+    .product-price .original { font-size: 0.7rem; }
+    .product-rating { font-size: 0.7rem; }
+    .product-add-cart { 
+        font-size: 0.7rem; 
+        padding: 5px;
+        gap: 4px;
+    }
+    .product-add-cart span { display: none; }
+    
+    .services-section { padding: 25px 15px; }
+    .services-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .service-card { padding: 12px 8px; }
+    .service-icon { width: 45px; height: 45px; font-size: 1.1rem; margin-bottom: 8px; }
+    .service-card h3 { font-size: 0.85rem; }
+    .service-card p { font-size: 0.7rem; }
+    
+    .trust-section { padding: 20px; }
+    .trust-item i { font-size: 1.5rem; }
+    .trust-item h4 { font-size: 0.85rem; }
+    .trust-item p { font-size: 0.7rem; }
+    
+    .floating-whatsapp {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        bottom: 90px;
+        right: 15px;
+    }
+    
+    .bot-toggle {
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+        bottom: 5px;
+    }
+    
+    .lmc-bot-container {
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .toast {
+        min-width: 200px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .slide-content h2 { font-size: 1.2rem; }
+    .product-name { font-size: 0.75rem; }
+    .product-price .current { font-size: 0.85rem; }
+}

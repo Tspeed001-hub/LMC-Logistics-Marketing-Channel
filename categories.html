@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - LMC Marketplace</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .category-hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .category-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .category-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .cat-detail {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        .cat-detail-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+        .cat-detail-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        .cat-detail h2 {
+            font-size: 1.8rem;
+        }
+        .subcat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .subcat-item {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 10px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+        .subcat-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .subcat-item .num {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .subcat-item .name {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        @media (max-width: 576px) {
+            .category-hero h1 { font-size: 1.8rem; }
+            .category-hero { padding: 40px 0; }
+            .subcat-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-truck"></i> Free Delivery on Orders Above ₦50,000</span>
+                <span><i class="fas fa-phone"></i> +234 913 155 3100</span>
+                <span><i class="fab fa-whatsapp"></i> OPay: 9131553100</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="../index.html"><span class="logo-lmc">LMC</span><span class="logo-market">Market</span></a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <a href="account.html" class="header-action"><i class="fas fa-user"></i><span class="action-text">Account</span></a>
+                    <a href="track.html" class="header-action"><i class="fas fa-map-marker-alt"></i><span class="action-text">Track</span></a>
+                    <a href="cart.html" class="header-action cart-action"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span><span class="action-text">Cart</span></a>
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" id="mainNav">
+            <div class="container">
+                <ul class="nav-list">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="marketplace.html"><i class="fas fa-store"></i> Marketplace</a></li>
+                    <li><a href="categories.html" class="active"><i class="fas fa-th-large"></i> Categories</a></li>
+                    <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                    <li><a href="track.html"><i class="fas fa-shipping-fast"></i> Track Order</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="../lmc-admin/index.html" target="_blank" class="admin-link"><i class="fas fa-shield-alt"></i> Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="category-hero">
+        <div class="container">
+            <h1><i class="fas fa-th-large"></i> All Categories</h1>
+            <p>Browse products by category. From phones to fashion, kitchen to computing - explore our complete range.</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="container">
+            <div id="categoriesList"></div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>LMC Marketplace</h3>
+                    <p>Your one-stop online shop.</p>
+                    <div class="social-links">
+                        <a href="https://wa.me/2349131553100"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-phone"></i> <a href="tel:+2349131553100">+234 913 155 3100</a></li>
+                        <li><i class="fas fa-credit-card"></i> OPay: 9131553100</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 LMC Marketplace.</p></div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2349131553100" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+    <div class="lmc-bot-container">
+        <button class="bot-toggle" id="botToggle"><i class="fas fa-robot"></i><span class="bot-pulse"></span></button>
+        <div class="bot-window" id="botWindow">
+            <div class="bot-header">
+                <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                <div class="bot-info"><h4>LMC Bot</h4><span class="bot-status"><span class="online-dot"></span> Online</span></div>
+                <button class="bot-close" id="botClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="bot-messages" id="botMessages">
+                <div class="bot-message bot-message-bot"><p>Browse categories easily!</p></div>
+            </div>
+            <div class="bot-input">
+                <input type="text" id="botInput" placeholder="Type..." onkeypress="if(event.key==='Enter') sendBotMessage()">
+                <button onclick="sendBotMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script>
+        const CATEGORY_ICONS = {
+            phones: 'fa-mobile-alt',
+            tv: 'fa-tv',
+            appliances: 'fa-blender',
+            sneakers: 'fa-shoe-prints',
+            fashion: 'fa-tshirt',
+            home: 'fa-home',
+            computing: 'fa-laptop',
+            games: 'fa-gamepad'
+        };
+
+        function renderCategories() {
+            const container = document.getElementById('categoriesList');
+            container.innerHTML = Object.keys(PRODUCT_DATA).map(key => {
+                const cat = PRODUCT_DATA[key];
+                const subcats = cat.subcategories || {};
+                const subcatItems = Object.entries(subcats).map(([k, name]) => `
+                    <div class="subcat-item" onclick="window.location.href='marketplace.html?cat=${key}&sub=${k}'">
+                        <div class="num">${cat.items.filter(i => i.subcat === k).length}</div>
+                        <div class="name">${name}</div>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="cat-detail">
+                        <div class="cat-detail-header">
+                            <div class="cat-detail-icon"><i class="fas ${CATEGORY_ICONS[key] || 'fa-tag'}"></i></div>
+                            <div>
+                                <h2>${cat.name}</h2>
+                                <p style="color:var(--text-muted);">${cat.items.length} products available</p>
+                            </div>
+                            <a href="marketplace.html?cat=${key}" style="margin-left:auto;background:var(--primary);color:white;padding:10px 20px;border-radius:8px;font-weight:600;">Browse All</a>
+                        </div>
+                        <h4 style="margin-bottom:12px;">Subcategories</h4>
+                        <div class="subcat-grid">${subcatItems}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initMobileMenu();
+            updateCartCount();
+            renderCategories();
+            const themeBtn = document.getElementById('themeToggle');
+            if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - LMC Marketplace</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .marketplace-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 30px;
+            padding: 30px 0;
+        }
+        .filters-sidebar {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        .filter-group {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .filter-group:last-child { border: none; }
+        .filter-group h4 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .filter-option:hover { color: var(--primary); }
+        .filter-option input { cursor: pointer; }
+        .filter-option .count {
+            margin-left: auto;
+            background: var(--bg);
+            padding: 1px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+        }
+        .price-range {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .price-range input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .marketplace-main h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+        .results-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .sort-select {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--card-bg);
+            color: var(--text);
+            cursor: pointer;
+            outline: none;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            opacity: 0.4;
+        }
+        @media (max-width: 992px) {
+            .marketplace-layout {
+                grid-template-columns: 1fr;
+            }
+            .filters-sidebar {
+                position: static;
+            }
+            .filters-toggle {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: var(--primary);
+                color: white;
+                padding: 10px 18px;
+                border-radius: 8px;
+                margin-bottom: 15px;
+            }
+            .filters-content {
+                display: none;
+            }
+            .filters-content.open { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <span><i class="fas fa-truck"></i> Free Delivery on Orders Above ₦50,000</span>
+                <span><i class="fas fa-phone"></i> Customer Care: +234 913 155 3100</span>
+                <span><i class="fab fa-whatsapp"></i> Pay with OPay: 9131553100</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="../index.html"><span class="logo-lmc">LMC</span><span class="logo-market">Market</span></a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search marketplace...">
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <a href="account.html" class="header-action"><i class="fas fa-user"></i><span class="action-text">Account</span></a>
+                    <a href="track.html" class="header-action"><i class="fas fa-map-marker-alt"></i><span class="action-text">Track</span></a>
+                    <a href="cart.html" class="header-action cart-action"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span><span class="action-text">Cart</span></a>
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" id="mainNav">
+            <div class="container">
+                <ul class="nav-list">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="marketplace.html" class="active"><i class="fas fa-store"></i> Marketplace</a></li>
+                    <li><a href="categories.html"><i class="fas fa-th-large"></i> Categories</a></li>
+                    <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                    <li><a href="track.html"><i class="fas fa-shipping-fast"></i> Track Order</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="../lmc-admin/index.html" target="_blank" class="admin-link"><i class="fas fa-shield-alt"></i> Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Marketplace Content -->
+    <main class="main-content">
+        <div class="container">
+            <button class="filters-toggle" onclick="toggleFilters()" style="display:none;">
+                <i class="fas fa-filter"></i> Filters
+            </button>
+            
+            <div class="marketplace-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filters-content" id="filtersContent">
+                        <div class="filter-group">
+                            <h4>Categories</h4>
+                            <label class="filter-option">
+                                <input type="radio" name="cat" value="" onclick="filterCategory('')" checked>
+                                <span>All Categories</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="cat" value="phones" onclick="filterCategory('phones')">
+                                <span>Phones & Tablets</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="cat" value="tv" onclick="filterCategory('tv')">
+                                <span>TV & Audio</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="cat" value="appliances" onclick="filterCategory('appliances')">
+                                <span>Appliances</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="cat" value="sneakers" onclick="filterCategory('sneakers')">
+                                <span>Sneakers</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="cat" value="fashion" onclick="filterCategory('fashion')">
+                                <span>Fashion</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="cat" value="home" onclick="filterCategory('home')">
+                                <span>Home & Office</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="cat" value="computing" onclick="filterCategory('computing')">
+                                <span>Computing</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="cat" value="games" onclick="filterCategory('games')">
+                                <span>Games & Consoles</span>
+                            </label>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Price Range (₦)</h4>
+                            <div class="price-range">
+                                <input type="number" id="minPrice" placeholder="Min" onchange="applyFilters()">
+                                <input type="number" id="maxPrice" placeholder="Max" onchange="applyFilters()">
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Discount</h4>
+                            <label class="filter-option"><input type="checkbox" onchange="applyFilters()" id="discountFilter"><span>On Sale</span></label>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Rating</h4>
+                            <label class="filter-option"><input type="checkbox" onchange="applyFilters()" class="rating-filter" value="4"><span>4★ & above</span></label>
+                            <label class="filter-option"><input type="checkbox" onchange="applyFilters()" class="rating-filter" value="3"><span>3★ & above</span></label>
+                        </div>
+                        
+                        <button onclick="resetFilters()" style="width:100%;padding:10px;background:var(--primary);color:white;border-radius:6px;font-weight:600;">Reset Filters</button>
+                    </div>
+                </aside>
+
+                <!-- Products Area -->
+                <div class="marketplace-main">
+                    <h1 id="marketplaceTitle">All Products</h1>
+                    <div class="results-info">
+                        <span id="resultsCount">Loading...</span>
+                        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+                            <option value="default">Sort: Default</option>
+                            <option value="priceLow">Price: Low to High</option>
+                            <option value="priceHigh">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="discount">Biggest Discount</option>
+                            <option value="name">Name A-Z</option>
+                        </select>
+                    </div>
+                    <div class="products-grid" id="marketplaceGrid"></div>
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>LMC Marketplace</h3>
+                    <p>Your one-stop online shop. Pay with OPay: 9131553100</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/2349131553100"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="track.html">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-phone"></i> <a href="tel:+2349131553100">+234 913 155 3100</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/2349131553100">WhatsApp</a></li>
+                        <li><i class="fas fa-credit-card"></i> OPay: 9131553100</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LMC Marketplace. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/2349131553100" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- LMC Bot -->
+    <div class="lmc-bot-container">
+        <button class="bot-toggle" id="botToggle"><i class="fas fa-robot"></i><span class="bot-pulse"></span></button>
+        <div class="bot-window" id="botWindow">
+            <div class="bot-header">
+                <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                <div class="bot-info"><h4>LMC Bot</h4><span class="bot-status"><span class="online-dot"></span> Online</span></div>
+                <button class="bot-close" id="botClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="bot-messages" id="botMessages">
+                <div class="bot-message bot-message-bot">
+                    <p>👋 Welcome to LMC Marketplace!</p>
+                    <p>Browse 1000+ products. Need help? Just ask!</p>
+                </div>
+            </div>
+            <div class="bot-quick-actions">
+                <button onclick="botQuickAction('Track my order')">📦 Track Order</button>
+                <button onclick="botQuickAction('How do I pay?')">💳 Payment</button>
+                <button onclick="botQuickAction('Show phones')">📱 Phones</button>
+            </div>
+            <div class="bot-input">
+                <input type="text" id="botInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendBotMessage()">
+                <button onclick="sendBotMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script>
+        const ITEMS_PER_PAGE = 50;
+        let currentPage = 1;
+        let currentCategory = '';
+        let searchQuery = '';
+
+        function getFilteredProducts() {
+            const params = new URLSearchParams(window.location.search);
+            currentCategory = params.get('cat') || '';
+            searchQuery = (params.get('search') || '').toLowerCase();
+            const saleFilter = params.get('sale') || '';
+
+            let products = currentCategory
+                ? window.MarketplaceData.getByCategory(currentCategory)
+                : window.MarketplaceData.getAllProducts();
+
+            if (searchQuery) {
+                products = products.filter(p =>
+                    p.name.toLowerCase().includes(searchQuery) ||
+                    (p.brand || '').toLowerCase().includes(searchQuery) ||
+                    (p.desc || '').toLowerCase().includes(searchQuery)
+                );
+            }
+
+            // Sale filters
+            if (saleFilter === 'flash') {
+                products = products.filter(p => (p.oldPrice - p.price) / p.oldPrice > 0.4);
+            } else if (saleFilter === 'discount') {
+                products = products.filter(p => p.oldPrice > p.price);
+            } else if (saleFilter === 'awoof') {
+                products = products.filter(p => (p.oldPrice - p.price) / p.oldPrice > 0.5);
+            } else if (saleFilter === 'pocket') {
+                products = products.filter(p => p.price < 50000);
+            }
+
+            // Apply UI filters
+            const minP = parseFloat(document.getElementById('minPrice')?.value) || 0;
+            const maxP = parseFloat(document.getElementById('maxPrice')?.value) || Infinity;
+            const discountOnly = document.getElementById('discountFilter')?.checked;
+            const ratingFilters = Array.from(document.querySelectorAll('.rating-filter:checked')).map(c => parseFloat(c.value));
+            const minRating = ratingFilters.length ? Math.min(...ratingFilters) : 0;
+
+            products = products.filter(p => {
+                if (p.price < minP || p.price > maxP) return false;
+                if (discountOnly && p.oldPrice <= p.price) return false;
+                if (minRating && parseFloat(p.rating) < minRating) return false;
+                return true;
+            });
+
+            // Sort
+            const sort = document.getElementById('sortSelect')?.value || 'default';
+            if (sort === 'priceLow') products.sort((a, b) => a.price - b.price);
+            else if (sort === 'priceHigh') products.sort((a, b) => b.price - a.price);
+            else if (sort === 'rating') products.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+            else if (sort === 'discount') {
+                products.sort((a, b) => ((b.oldPrice - b.price) / b.oldPrice) - ((a.oldPrice - a.price) / a.oldPrice));
+            }
+            else if (sort === 'name') products.sort((a, b) => a.name.localeCompare(b.name));
+
+            return products;
+        }
+
+        function renderMarketplace() {
+            const products = getFilteredProducts();
+            const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const end = start + ITEMS_PER_PAGE;
+            const pageProducts = products.slice(start, end);
+
+            const grid = document.getElementById('marketplaceGrid');
+            if (pageProducts.length === 0) {
+                grid.innerHTML = `<div style="grid-column:1/-1" class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h3>No products found</h3>
+                    <p>Try adjusting your filters or search terms</p>
+                </div>`;
+            } else {
+                grid.innerHTML = pageProducts.map(p => renderProductCard(p, p.category)).join('');
+            }
+
+            // Update counts
+            document.getElementById('resultsCount').textContent =
+                `Showing ${pageProducts.length} of ${products.length} products`;
+
+            // Update title
+            const title = document.getElementById('marketplaceTitle');
+            const params = new URLSearchParams(window.location.search);
+            if (currentCategory && PRODUCT_DATA[currentCategory]) {
+                title.textContent = PRODUCT_DATA[currentCategory].name;
+            } else if (searchQuery) {
+                title.textContent = `Search: "${searchQuery}"`;
+            } else if (params.get('sale')) {
+                const saleNames = { flash: 'Flash Sale', discount: 'Discount Sale', awoof: 'Awoof of the Month', pocket: 'Pocket Friendly' };
+                title.textContent = saleNames[params.get('sale')] || 'All Products';
+            } else {
+                title.textContent = 'All Products';
+            }
+
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            const container = document.getElementById('pagination');
+            if (totalPages <= 1) { container.innerHTML = ''; return; }
+
+            let html = '';
+            html += `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left"></i></button>`;
+
+            const maxButtons = 7;
+            let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+            let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+            if (endPage - startPage < maxButtons - 1) {
+                startPage = Math.max(1, endPage - maxButtons + 1);
+            }
+
+            if (startPage > 1) {
+                html += `<a onclick="goToPage(1)">1</a>`;
+                if (startPage > 2) html += `<span>...</span>`;
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<a onclick="goToPage(${i})" class="${i === currentPage ? 'active' : ''}">${i}</a>`;
+            }
+
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) html += `<span>...</span>`;
+                html += `<a onclick="goToPage(${totalPages})">${totalPages}</a>`;
+            }
+
+            html += `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}><i class="fas fa-chevron-right"></i></button>`;
+            container.innerHTML = html;
+        }
+
+        function goToPage(n) {
+            const products = getFilteredProducts();
+            const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
+            if (n < 1 || n > totalPages) return;
+            currentPage = n;
+            renderMarketplace();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterCategory(cat) {
+            const url = new URL(window.location);
+            if (cat) url.searchParams.set('cat', cat);
+            else url.searchParams.delete('cat');
+            url.searchParams.delete('sale');
+            url.searchParams.delete('search');
+            window.location.href = url.toString();
+        }
+
+        function applyFilters() {
+            currentPage = 1;
+            renderMarketplace();
+        }
+
+        function resetFilters() {
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('discountFilter').checked = false;
+            document.querySelectorAll('.rating-filter').forEach(c => c.checked = false);
+            document.getElementById('sortSelect').value = 'default';
+            document.querySelectorAll('input[name="cat"]')[0].checked = true;
+            window.location.href = 'marketplace.html';
+        }
+
+        function toggleFilters() {
+            document.getElementById('filtersContent').classList.toggle('open');
+        }
+
+        function searchProducts() {
+            const q = document.getElementById('searchInput').value.trim();
+            if (q) window.location.href = `marketplace.html?search=${encodeURIComponent(q)}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initMobileMenu();
+            updateCartCount();
+            renderMarketplace();
+
+            const themeBtn = document.getElementById('themeToggle');
+            if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+            // Set initial search value
+            const params = new URLSearchParams(window.location.search);
+            const initialSearch = params.get('search');
+            if (initialSearch) {
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) searchInput.value = initialSearch;
+            }
+
+            // Set selected category radio
+            if (currentCategory) {
+                const radio = document.querySelector(`input[name="cat"][value="${currentCategory}"]`);
+                if (radio) radio.checked = true;
+            }
+
+            // Show filter toggle on mobile
+            if (window.innerWidth <= 992) {
+                document.querySelector('.filters-toggle').style.display = 'flex';
+            }
+
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') searchProducts();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
